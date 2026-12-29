@@ -3,34 +3,19 @@ from typing import List
 
 class Solution:
     def findClosestElements(self, arr: List[int], k: int, x: int) -> List[int]:
-
-        result = []
         heap = []
-        check = 0
+        res = []
 
         for i in range(len(arr)):
-            if check < k:
-                dist = abs(arr[i] - x)
-
-                heapq.heappush(heap, (-dist, arr[i]))
-                check += 1
-                continue
-
-            dist = abs(arr[i] - x)
-
-            if dist == -(heap[0][0]):
-
-                if arr[i] < heap[0][1]:
-                    heapq.heappush(heap, (-dist, arr[i]))
-                else:
-                    continue
-
-            heapq.heappush(heap, (-dist, arr[i]))
-            heapq.heappop(heap)
+            pushh = abs(x - arr[i])
+            if len(heap) < k:
+                heapq.heappush(heap, (-pushh, -arr[i]))
+            else:
+                heapq.heappush(heap, (-pushh, -arr[i]))
+                heapq.heappop(heap)
 
         while heap:
-            result.append(heapq.heappop(heap)[1])
+            res.append(-heapq.heappop(heap)[1])
 
-        result.sort()
-
-        return result
+        res.sort()
+        return res
